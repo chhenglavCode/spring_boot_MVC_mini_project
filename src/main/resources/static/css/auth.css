@@ -1,0 +1,73 @@
+.account-container {
+    /*background-image: url('../images/account-bg.jpg');*/
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat-y;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.account-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 80%;
+    opacity: .9;
+}
+
+
+.account-box h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.account-box .form-label {
+    font-weight: 500;
+    color: #555;
+}
+
+.account-box .form-control {
+    border-radius: 5px;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    transition: border-color 0.3s ease;
+}
+
+.account-box .form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 5px rgba(128, 189, 255, 0.5);
+}
+
+.account-box .btn-success {
+    background-color: #06213e;
+    border: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.account-box .btn-success:hover {
+    background-color: #218838;
+}
+
+.account-box .text-center a {
+    color: #28a745;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.account-box .text-center a:hover {
+    color: #218838;
+    text-decoration: underline;
+}
+
+.account-box .text-danger {
+    font-size: 0.875rem;
+    color: #dc3545;
+}

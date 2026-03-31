@@ -1,0 +1,146 @@
+/* General Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #909393;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-image: linear-gradient(to right, #243949 0%, #517fa4 100%);
+    font-family: "Simonetta", serif;
+    font-weight: bold;
+    padding: 15px;
+    color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Adds a soft shadow */
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+
+.navbar:hover {
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.4); /* Enhances shadow on hover */
+}
+
+
+.navbar .navbar-brand {
+    color: #faf6f6 !important;
+    font-weight: bold;
+}
+.navbar .navbar-brand:hover{
+    filter: drop-shadow(0 0 2em #f30a0a);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .navbar-brand {
+        animation: navbar-brand-spin infinite 20s linear;
+    }
+}
+.navbar-brand {
+    animation: navbar-brand-spin infinite 20s linear;
+}
+
+.navbar .nav-link {
+    position: relative;
+    transition: color 0.3s ease-in-out;
+}
+
+.navbar .nav-link:hover {
+    color: #ffcc00 !important;
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px; /* Adjust the position of the underline */
+    width: 100%;
+    height: 2px; /* Thickness of the underline */
+    background-color: #ffcc00; /* Underline color */
+    transform: scaleX(0);
+    transition: transform 0.3s ease-in-out;
+}
+
+.navbar .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+
+.navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Sidebar Styling */
+.nav.flex-column {
+    background-color: #343a40;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.nav.flex-column .nav-link {
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    transition: background 0.3s ease-in-out;
+}
+
+.nav.flex-column .nav-link:hover {
+    background-color: #007bff;
+}
+
+/* Page Content */
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Table Styling */
+.table {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.table thead {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.table th, .table td {
+    padding: 10px;
+    text-align: center;
+}
+
+/* Buttons */
+.btn-success {
+    background-color: #28a745;
+    border: none;
+    transition: background 0.3s ease-in-out;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+    transition: background 0.3s ease-in-out;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav.flex-column {
+        text-align: center;
+    }
+
+    .table {
+        font-size: 14px;
+    }
+}
+

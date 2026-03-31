@@ -1,0 +1,51 @@
+
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/layout :: page_head}">
+</head>
+<body>
+<div class="container mt-4">
+  <h1 class="text-center mb-4">Add Employee</h1>
+
+  <form th:action="@{/employees/create}" th:object="${employee}" method="post">
+    <div class="mb-3">
+      <label  class="form-label">Id</label>
+      <input type="text" id="id"  class="form-control" th:field="*{id}" placeholder="Enter Gender" hidden="">
+    </div>
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input type="text" id="name" class="form-control" th:field="*{name}" placeholder="Enter Name" required>
+    </div>
+    <div class="mb-3">
+      <label for="gender" class="form-label">Select Gender</label>
+      <select class="form-select" id="gender" th:field="*{gender}">
+        <option value="">-- Select a Gender --</option>
+        <option th:each="gender : ${employee.getGenderList()}"
+                th:text="${gender.getValue()}"
+                th:value="${gender.getKey()}">
+        </option>
+      </select>
+      <!--      <label>gender</label>-->
+      <!--        <input th:field="*{gender}" type="text" class="form-control">-->
+    </div>
+    <div class="mb-3">
+      <label for="phone" class="form-label">Phone</label>
+      <input type="text" id="phone" class="form-control" th:field="*{phone}" placeholder="Enter Phone" required>
+    </div>
+    <div class="mb-3">
+      <label for="position" class="form-label">Select Position</label>
+      <select class="form-select" id="position" th:field="*{position}">
+        <option value="">-- Select a position --</option>
+        <option th:each="position : ${employee.getPositionList()}"
+                th:text="${position.getName()}"
+                th:value="${position.getId()}">
+        </option>
+      </select>
+    </div>
+    <button th:if="${employee.getId()==0}"  class="btn btn-success">Save</button>
+    <button th:if="${employee.getId()!=0}"  class="btn btn-success">Update</button>
+    <a href="/employees/list" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+</body>
+</html>

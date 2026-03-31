@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/layout :: page_head}">
+</head>
+<body>
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card p-4 shadow-lg w-50">
+    <h2 class="text-center mb-4">Login</h2>
+    <form th:action="@{/login}"   method="post" >
+
+      <!-- Username Field -->
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" id="username" name="username"  class="form-control" placeholder="Enter your username" required />
+        <span class="text-danger"></span>
+      </div>
+
+      <!-- Password Field -->
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required />
+        <span class="text-danger"></span>
+      </div>
+
+      <!-- Submit Button -->
+      <input type="submit" value="Login" class="btn btn-primary w-100 p-2" />
+
+      <!-- Register & Back Links -->
+      <p class="text-center mt-2">
+        Don't have an account? <a th:href="@{/register}" class="text-decoration-none">Register</a>
+      </p>
+      <div class="text-center">
+        <a th:href="@{/home}" class="text-decoration-none mt-3">Back</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
